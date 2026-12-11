@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sign in — keep.</title>
+  <meta name="description" content="Sign in to keep and pick up your streaks where you left them.">
+  <meta name="theme-color" content="#1a1b1a">
+  <link rel="icon" type="image/png" href="assets/img/favicon.png">
+  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+  <link rel="preload" href="assets/fonts/PolySans-NeutralWide.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/PolySans-Neutral.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/auth.css">
+</head>
+<body class="auth-body">
+  <a class="skip-link" href="#authMain">Skip to content</a>
+  <div class="auth-bg" aria-hidden="true">
+    <span class="rail rail--l"></span>
+    <span class="rail rail--r"></span>
+  </div>
+  <div class="grain grain--soft" aria-hidden="true"></div>
+
+  <div class="auth-shell">
+    <aside class="auth-aside" aria-hidden="true">
+      <div class="auth-aside__top">
+        <a class="brand" href="index.html" aria-label="keep — home">
+          <img class="brand__logo" src="assets/img/keep-logo.png" alt="" width="1017" height="513">
+        </a>
+        <span class="auth-aside__tag">Account / 002</span>
+      </div>
+
+      <div class="auth-aside__visual">
+        <div class="auth-aside__frame"><i></i><i></i><i></i><i></i></div>
+        <div class="auth-orbit"></div>
+        <div class="auth-orbit auth-orbit--2"></div>
+        <div class="auth-orb"></div>
+
+        <div class="auth-float auth-float--rank">
+          <span data-emblem="diamond" data-size="54"></span>
+          <div>
+            <small>Your standing</small>
+            <b>Diamond</b>
+            <span>Level 12 · 4,870 XP</span>
+          </div>
+        </div>
+        <div class="auth-float auth-float--xp">
+          <i></i>
+          <b>+52 XP</b>
+          <span>streak bonus</span>
+        </div>
+      </div>
+
+      <div class="auth-aside__copy">
+        <p class="eyebrow"><i class="sq"></i> the daily ritual</p>
+        <h2>Pick up<br>the chain.</h2>
+        <p>The streak doesn't care how you feel today. It only cares that you show up. One check-in is enough.</p>
+      </div>
+
+      <div class="auth-aside__stats">
+        <div class="auth-aside__stat"><b>07</b><span>Ranks</span></div>
+        <div class="auth-aside__stat"><b>03</b><span>Views</span></div>
+        <div class="auth-aside__stat"><b>∞</b><span>Streaks</span></div>
+      </div>
+    </aside>
+
+    <main class="auth-main" id="authMain">
+      <div class="auth-mobile-head">
+        <a class="brand" href="index.html" aria-label="keep — home">
+          <img class="brand__logo" src="assets/img/keep-logo.png" alt="" width="1017" height="513">
+        </a>
+        <a class="auth-back-home" href="index.html">← Home</a>
+      </div>
+
+      <div class="auth-topline">
+        <span>New here?</span>
+        <a href="signup.html">Create an account</a>
+      </div>
+
+      <div class="auth-card auth-card--signin">
+        <p class="eyebrow auth-card__eyebrow"><i class="sq"></i> welcome back</p>
+        <h1>Good to see you.</h1>
+        <p class="auth-card__sub">Pick up exactly where you left the chain. Your streaks have been waiting.</p>
+
+        <form class="auth-form" id="signinForm" novalidate>
+          <div class="field" data-field="identifier">
+            <label class="field__label" for="identifier">Email or username</label>
+            <input class="input" id="identifier" name="identifier" type="text" autocomplete="username" placeholder="you@gmail.com or ava" spellcheck="false" required>
+            <div class="field__error" aria-live="polite"></div>
+          </div>
+
+          <div class="field" data-field="password">
+            <label class="field__label" for="password">Password</label>
+            <div class="input-wrap">
+              <input class="input" id="password" name="password" type="password" autocomplete="current-password" placeholder="Your password" required>
+              <button class="peek" type="button" data-peek="password" aria-label="Show password">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>
+              </button>
+            </div>
+            <div class="field__error" aria-live="polite"></div>
+          </div>
+
+          <div class="form-error" id="formError" hidden>
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l9.5 17h-19L12 3z"/><path d="M12 9v5M12 17.5h.01"/></svg>
+            <span id="formErrorText"></span>
+          </div>
+
+          <button class="btn btn--primary btn--block btn--lg" type="submit" id="signinSubmit">
+            Sign in
+            <svg class="arrow" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg>
+          </button>
+        </form>
+
+        <div class="auth-divider">or skip the form</div>
+
+        <div class="auth-demo-card">
+          <div class="auth-demo-card__copy">
+            <b>Ava's public demo</b>
+            <code>148 days of history · 2,180 XP</code>
+          </div>
+          <button class="btn btn--line btn--sm" type="button" id="demoBtn">Open demo</button>
+        </div>
+
+        <p class="auth-note">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2.5"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
+          Local-first demo. Accounts live in this browser only. The demo account is rebuilt on demand.
+        </p>
+        <p class="auth-demo">No account yet? <a href="signup.html">Start keeping →</a></p>
+      </div>
+
+      <footer class="auth-main__foot">
+        <span>© <span id="year">2026</span> keep.</span>
+        <span>No servers · no trackers</span>
+      </footer>
+    </main>
+  </div>
+
+  <script src="assets/js/store.js" defer></script>
+  <script src="assets/js/ui.js" defer></script>
+  <script src="assets/js/auth.js" defer></script>
+</body>
+</html>

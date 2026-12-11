@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dashboard — keep.</title>
+  <meta name="description" content="Your streaks, tasks, XP and rank — all in one place.">
+  <meta name="theme-color" content="#1a1b1a">
+  <link rel="icon" type="image/png" href="assets/img/favicon.png">
+  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+  <link rel="preload" href="assets/fonts/PolySans-NeutralWide.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/PolySans-Neutral.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/charts.css">
+  <link rel="stylesheet" href="assets/css/app.css">
+</head>
+<body class="app-body">
+  <a class="skip-link" href="#appContent">Skip to content</a>
+  <div class="app-ambient" aria-hidden="true"></div>
+  <div class="grain grain--soft" aria-hidden="true"></div>
+
+  <div class="app-shell">
+    <!-- SIDEBAR -->
+    <aside class="sidebar" aria-label="Workspace">
+      <div class="sidebar__top">
+        <a class="brand" href="index.html" aria-label="keep — home">
+          <img class="brand__logo" src="assets/img/keep-logo.png" alt="" width="1017" height="513">
+        </a>
+        <span class="sidebar__badge">Local</span>
+      </div>
+
+      <button class="btn btn--primary btn--block sidebar__cta" type="button" data-new-streak>
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+        New streak
+      </button>
+
+      <nav class="side-nav" aria-label="App sections">
+        <span class="side-label">Workspace</span>
+        <button class="side-link is-active" type="button" data-view-link="overview">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.5L12 3l8 7.5V21h-6v-6H10v6H4V10.5z"/></svg>
+          Overview
+        </button>
+        <button class="side-link" type="button" data-view-link="streaks">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c1.5 4.2 6 6.2 6 11a6 6 0 0 1-12 0c0-2.6 1.4-4 3-5.5.4 2.2 1.6 3 3 3.5C11.2 9.2 10.8 5.8 12 3z"/></svg>
+          Streaks
+          <span class="count" id="navStreakCount">0</span>
+        </button>
+        <button class="side-link" type="button" data-view-link="tasks">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11"/><path d="M4 6h.01M4 12h.01M4 18h.01" stroke-width="2.4"/></svg>
+          Tasks
+          <span class="count" id="navTaskCount">0</span>
+        </button>
+        <button class="side-link" type="button" data-view-link="rankings">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 4h8v5a4 4 0 0 1-8 0V4z"/><path d="M8 6H4.5v2A3.5 3.5 0 0 0 8 11.5M16 6h3.5v2A3.5 3.5 0 0 1 16 11.5M12 13v4M8.5 21h7M9.5 17h5"/></svg>
+          Rankings
+        </button>
+      </nav>
+
+      <div class="sidebar__spacer"></div>
+      <div class="side-rank" id="sideRank"></div>
+      <div class="sidebar__meta"><b>Local-first.</b><br>Data stays in this browser.</div>
+      <button class="user-card" id="userCard" type="button" aria-label="Open account settings">
+        <span id="userCardAvatar"></span>
+        <span class="user-card__meta">
+          <span class="user-card__name" id="userCardName">—</span>
+          <span class="user-card__handle" id="userCardHandle">@—</span>
+        </span>
+        <span class="user-card__gear">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.88l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06A1.7 1.7 0 0 0 15 19.4a1.7 1.7 0 0 0-1 1.55V21a2 2 0 1 1-4 0v-.09A1.7 1.7 0 0 0 9 19.4a1.7 1.7 0 0 0-1.88.34l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.7 1.7 0 0 0 4.6 15a1.7 1.7 0 0 0-1.55-1H3a2 2 0 1 1 0-4h.09A1.7 1.7 0 0 0 4.6 9a1.7 1.7 0 0 0-.34-1.88l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.7 1.7 0 0 0 9 4.6a1.7 1.7 0 0 0 1-1.55V3a2 2 0 1 1 4 0v.09A1.7 1.7 0 0 0 15 4.6a1.7 1.7 0 0 0 1.88-.34l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.7 1.7 0 0 0 19.4 9a1.7 1.7 0 0 0 1.55 1H21a2 2 0 1 1 0 4h-.09a1.7 1.7 0 0 0-1.51 1z"/></svg>
+        </span>
+      </button>
+    </aside>
+
+    <!-- MAIN -->
+    <div class="app-main">
+      <header class="app-topbar">
+        <div class="app-topbar__left">
+          <div class="crumb"><span class="crumb-root">keep</span><span class="sep">/</span><b id="topTitle">Overview</b></div>
+        </div>
+        <div class="app-topbar__right">
+          <span class="topbar-date" id="topDate">—</span>
+          <button class="iconbtn topbar-plus" type="button" data-new-streak aria-label="New streak">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+          </button>
+          <button class="topbar-avatar" id="topAvatar" type="button" aria-label="Account settings"></button>
+        </div>
+      </header>
+
+      <main class="app-content" id="appContent">
+        <!-- OVERVIEW -->
+        <section class="view" data-view="overview" id="view-overview">
+          <div class="page-head">
+            <div>
+              <p class="page-head__date" id="overviewDate"><i class="sq"></i> —</p>
+              <h1 id="greeting">Keep going.</h1>
+              <p class="page-head__sub" id="greetingSub">Small check-ins, stacked daily.</p>
+            </div>
+            <div class="page-head__actions">
+              <button class="btn btn--primary" type="button" data-new-streak>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+                New streak
+              </button>
+            </div>
+          </div>
+
+          <div class="overview-hero">
+            <article class="rank-panel" id="rankPanel" aria-label="Your rank"></article>
+            <aside class="today-panel" id="todayPanel" aria-label="Today's check-ins"></aside>
+          </div>
+
+          <div class="stat-strip" id="statStrip"></div>
+
+          <section class="panel activity-panel" aria-labelledby="activityTitle">
+            <div class="panel__head">
+              <div>
+                <p class="panel-label">Activity</p>
+                <h2 class="panel-title" id="activityTitle">Your momentum.</h2>
+              </div>
+              <div class="segmented" id="rangeTabs" role="group" aria-label="Activity range">
+                <button type="button" data-range="week" class="is-active" aria-pressed="true">Week</button>
+                <button type="button" data-range="month" aria-pressed="false">Month</button>
+                <button type="button" data-range="year" aria-pressed="false">Year</button>
+              </div>
+            </div>
+            <div class="activity-sub">
+              <div class="range-nav" id="rangeNav"></div>
+              <div class="range-stats" id="rangeStats"></div>
+            </div>
+            <div class="activity-chart" id="activityChart"></div>
+            <div class="chart-legend" id="chartLegend"></div>
+          </section>
+
+          <div class="overview-bottom">
+            <div class="overview-block">
+              <div class="block-head">
+                <h2>Active streaks</h2>
+                <div class="block-head__right">
+                  <span class="block-count" id="overviewStreakCount"></span>
+                  <button class="block-link" type="button" data-view-link="streaks">View all →</button>
+                </div>
+              </div>
+              <div class="streak-grid streak-grid--overview" id="overviewStreaks"></div>
+            </div>
+
+            <div class="overview-tasks">
+              <section class="panel tasks-panel" aria-labelledby="tasksTitle">
+                <div class="panel__head">
+                  <div>
+                    <p class="panel-label">Tasks</p>
+                    <h2 class="panel-title" id="tasksTitle">Today's list</h2>
+                  </div>
+                  <span class="chip" id="overviewTaskCount"></span>
+                </div>
+                <form class="quick-add" id="quickAddForm">
+                  <input class="input" id="quickAddInput" type="text" maxlength="120" placeholder="Add a quick task…" aria-label="Quick task title" autocomplete="off">
+                  <button type="submit" aria-label="Add task">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+                  </button>
+                </form>
+                <div class="todo-list" id="overviewTodos"></div>
+                <div class="todo-foot"><span id="overviewTodoFoot"></span><button class="block-link" type="button" data-view-link="tasks">Open tasks →</button></div>
+              </section>
+            </div>
+          </div>
+        </section>
+
+        <!-- STREAKS -->
+        <section class="view" data-view="streaks" id="view-streaks" hidden>
+          <div class="page-head">
+            <div>
+              <p class="page-head__date"><i class="sq"></i> streaks / all</p>
+              <h1>The chains.</h1>
+              <p class="page-head__sub">Every ritual you're keeping alive. Miss a scheduled day and the chain resets — rest days never count.</p>
+            </div>
+            <div class="page-head__actions">
+              <button class="btn btn--primary" type="button" data-new-streak>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+                New streak
+              </button>
+            </div>
+          </div>
+
+          <div class="streak-toolbar">
+            <div class="streak-summary" id="streakSummary"></div>
+            <div class="streak-filters" id="streakFilters" role="group" aria-label="Filter streaks">
+              <button class="filter-chip is-active" type="button" data-streak-filter="all">All <span data-filter-count="all">0</span></button>
+              <button class="filter-chip" type="button" data-streak-filter="due">Due today <span data-filter-count="due">0</span></button>
+              <button class="filter-chip" type="button" data-streak-filter="done">Done today <span data-filter-count="done">0</span></button>
+              <button class="filter-chip" type="button" data-streak-filter="rest">Rest day <span data-filter-count="rest">0</span></button>
+            </div>
+          </div>
+
+          <div class="streak-grid streak-grid--full" id="streakGrid"></div>
+        </section>
+
+        <!-- TASKS -->
+        <section class="view" data-view="tasks" id="view-tasks" hidden>
+          <div class="page-head">
+            <div>
+              <p class="page-head__date"><i class="sq"></i> tasks / the list</p>
+              <h1>The list.</h1>
+              <p class="page-head__sub">Everything that isn't a daily ritual. Finish something and the XP follows — reopen it and the XP leaves.</p>
+            </div>
+            <div class="page-head__actions">
+              <button class="btn btn--line" type="button" id="taskFocusBtn">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+                Quick add
+              </button>
+            </div>
+          </div>
+
+          <section class="panel task-compose" aria-label="Add a task">
+            <form id="taskAddForm" novalidate>
+              <div class="title-field">
+                <input class="input" id="taskTitle" type="text" maxlength="120" placeholder="What needs doing?" aria-label="Task title" autocomplete="off">
+              </div>
+              <div class="date-field">
+                <input class="input" id="taskDue" type="date" aria-label="Due date">
+              </div>
+              <div class="priority-field">
+                <select class="select" id="taskPriority" aria-label="Priority">
+                  <option value="med">Medium</option>
+                  <option value="high">High</option>
+                  <option value="low">Low</option>
+                </select>
+              </div>
+              <button class="btn btn--primary" type="submit">
+                Add task
+                <svg class="arrow" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg>
+              </button>
+            </form>
+          </section>
+
+          <div class="task-toolbar">
+            <div class="task-summary" id="taskSummary"></div>
+            <div class="streak-filters" id="taskFilters" role="group" aria-label="Filter tasks">
+              <button class="filter-chip is-active" type="button" data-task-filter="all">All</button>
+              <button class="filter-chip" type="button" data-task-filter="today">Today</button>
+              <button class="filter-chip" type="button" data-task-filter="upcoming">Upcoming</button>
+              <button class="filter-chip" type="button" data-task-filter="done">Done</button>
+            </div>
+          </div>
+
+          <div id="taskGroups"></div>
+        </section>
+
+        <!-- RANKINGS -->
+        <section class="view" data-view="rankings" id="view-rankings" hidden>
+          <div class="page-head">
+            <div>
+              <p class="page-head__date"><i class="sq"></i> rankings / season 01</p>
+              <h1>The ladder.</h1>
+              <p class="page-head__sub">Seven tiers, one currency: showing up. Demo rivals keep the ladder warm — only your data is real.</p>
+            </div>
+            <div class="page-head__actions">
+              <button class="btn btn--ghost" type="button" id="rankingsInfoBtn">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg>
+                How XP works
+              </button>
+            </div>
+          </div>
+
+          <div class="ranking-grid">
+            <section class="panel leaderboard-panel" aria-labelledby="leaderTitle">
+              <div class="panel__head">
+                <div>
+                  <p class="panel-label">Leaderboard</p>
+                  <h2 class="panel-title" id="leaderTitle">This week's leaders.</h2>
+                </div>
+                <div class="segmented" id="leaderTabs" role="group" aria-label="Leaderboard range">
+                  <button type="button" data-leader="week" class="is-active" aria-pressed="true">Week</button>
+                  <button type="button" data-leader="month" aria-pressed="false">Month</button>
+                  <button type="button" data-leader="all" aria-pressed="false">All time</button>
+                </div>
+              </div>
+              <div class="podium" id="podium"></div>
+              <div class="leader-list" id="leaderList"></div>
+              <div class="leaderboard-note"><i></i><span id="leaderboardNote">Demo rivals · only you have real data</span></div>
+            </section>
+
+            <aside class="panel ladder-panel" aria-label="Rank ladder">
+              <div class="panel__head">
+                <div>
+                  <p class="panel-label">The ladder</p>
+                  <h2 class="panel-title">Your climb.</h2>
+                </div>
+              </div>
+              <div class="ladder-current" id="ladderCurrent"></div>
+              <div class="ladder-list" id="ladderList"></div>
+            </aside>
+          </div>
+
+          <div class="xp-notes">
+            <div class="xp-note">
+              <span class="xp-note__icon">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2L4.5 13H11l-1 9L19.5 10H13l0-8z"/></svg>
+              </span>
+              <div><b>15–75 XP</b><span>Per check-in · scales with streak length</span></div>
+            </div>
+            <div class="xp-note">
+              <span class="xp-note__icon">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M5 12v9h14v-9M12 8v13M12 8s-4.5.2-5.5-2C5.7 4.2 8.4 3.2 10 4.8c1.2 1.2 2 3.2 2 3.2zM12 8s4.5.2 5.5-2c.8-1.8-1.9-2.8-3.5-1.2C12.8 6 12 8 12 8z"/></svg>
+              </span>
+              <div><b>+30 XP</b><span>Every 7-day milestone · +120 at day 30</span></div>
+            </div>
+            <div class="xp-note">
+              <span class="xp-note__icon">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5l5 5L20 6.5"/></svg>
+              </span>
+              <div><b>+5 XP</b><span>Per completed task · reopen removes it</span></div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <nav class="mobile-tabs" aria-label="Sections">
+    <button class="mobile-tab is-active" type="button" data-view-link="overview">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.5L12 3l8 7.5V21h-6v-6H10v6H4V10.5z"/></svg>
+      Home
+    </button>
+    <button class="mobile-tab" type="button" data-view-link="streaks">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c1.5 4.2 6 6.2 6 11a6 6 0 0 1-12 0c0-2.6 1.4-4 3-5.5.4 2.2 1.6 3 3 3.5C11.2 9.2 10.8 5.8 12 3z"/></svg>
+      Streaks
+    </button>
+    <button class="mobile-tab" type="button" data-view-link="tasks">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11"/><path d="M4 6h.01M4 12h.01M4 18h.01" stroke-width="2.4"/></svg>
+      Tasks
+    </button>
+    <button class="mobile-tab" type="button" data-view-link="rankings">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 4h8v5a4 4 0 0 1-8 0V4z"/><path d="M8 6H4.5v2A3.5 3.5 0 0 0 8 11.5M16 6h3.5v2A3.5 3.5 0 0 1 16 11.5M12 13v4M8.5 21h7M9.5 17h5"/></svg>
+      Ranks
+    </button>
+  </nav>
+
+  <!-- STREAK FORM MODAL -->
+  <div class="modal" id="streakFormModal" hidden aria-hidden="true">
+    <div class="modal__scrim" data-close="streakFormModal"></div>
+    <div class="dialog dialog--streak-form" role="dialog" aria-modal="true" aria-labelledby="streakFormTitle">
+      <div class="dialog__head">
+        <div>
+          <p class="panel-label" id="streakFormEyebrow">New streak</p>
+          <h2 id="streakFormTitle">Name the ritual.</h2>
+        </div>
+        <button class="iconbtn dialog__close" type="button" data-close="streakFormModal" aria-label="Close">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+        </button>
+      </div>
+
+      <form class="streak-form" id="streakForm" novalidate>
+        <div class="form-section">
+          <span class="field__label">Icon</span>
+          <div class="emoji-picker" id="emojiPicker" role="group" aria-label="Choose an icon"></div>
+        </div>
+
+        <div class="field" data-field="name">
+          <label class="field__label" for="streakName">Streak name</label>
+          <input class="input" id="streakName" type="text" maxlength="42" placeholder="Morning run" autocomplete="off">
+          <div class="field__error" aria-live="polite"></div>
+        </div>
+
+        <div class="field">
+          <label class="field__label" for="streakDesc">Note <span>optional</span></label>
+          <textarea class="textarea" id="streakDesc" maxlength="160" placeholder="Why does this one matter?"></textarea>
+        </div>
+
+        <div class="form-section">
+          <span class="field__label">Frequency</span>
+          <div class="freq-tabs" id="freqTabs" role="group" aria-label="Frequency">
+            <button type="button" data-freq="daily" class="is-active">Every day</button>
+            <button type="button" data-freq="weekdays">Weekdays</button>
+            <button type="button" data-freq="custom">Custom</button>
+          </div>
+          <div class="custom-days day-picks" id="customDays" role="group" aria-label="Choose days">
+            <button type="button" class="day-pick" data-day="0">MON</button>
+            <button type="button" class="day-pick" data-day="1">TUE</button>
+            <button type="button" class="day-pick" data-day="2">WED</button>
+            <button type="button" class="day-pick" data-day="3">THU</button>
+            <button type="button" class="day-pick" data-day="4">FRI</button>
+            <button type="button" class="day-pick" data-day="5">SAT</button>
+            <button type="button" class="day-pick" data-day="6">SUN</button>
+          </div>
+          <div class="field__error" id="freqError" aria-live="polite"></div>
+        </div>
+
+        <div class="form-section">
+          <span class="field__label">Accent</span>
+          <div class="color-picks" id="colorPicks" role="group" aria-label="Choose an accent colour"></div>
+        </div>
+
+        <div class="form-error form-error--modal" id="streakFormError" hidden>
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l9.5 17h-19L12 3z"/><path d="M12 9v5M12 17.5h.01"/></svg>
+          <span id="streakFormErrorText"></span>
+        </div>
+
+        <div class="streak-form__foot">
+          <button class="btn btn--ghost btn--sm" type="button" data-close="streakFormModal">Cancel</button>
+          <button class="btn btn--primary btn--sm" type="submit" id="streakSubmit">Create streak</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- STREAK DETAIL MODAL -->
+  <div class="modal" id="streakDetailModal" hidden aria-hidden="true">
+    <div class="modal__scrim" data-close="streakDetailModal"></div>
+    <div class="dialog dialog--detail" role="dialog" aria-modal="true" aria-labelledby="detailTitle">
+      <button class="iconbtn dialog__close" type="button" data-close="streakDetailModal" aria-label="Close" style="position:absolute;top:16px;right:16px;z-index:2">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+      <div id="streakDetailContent"></div>
+    </div>
+  </div>
+
+  <!-- CONFIRM MODAL -->
+  <div class="modal" id="confirmModal" hidden aria-hidden="true">
+    <div class="modal__scrim" id="confirmScrim"></div>
+    <div class="dialog dialog--confirm" role="dialog" aria-modal="true" aria-labelledby="confirmTitle">
+      <div class="dialog__head">
+        <div>
+          <p class="panel-label" id="confirmEyebrow">Please confirm</p>
+          <h2 id="confirmTitle">Are you sure?</h2>
+        </div>
+      </div>
+      <p class="confirm-copy" id="confirmCopy"></p>
+      <div class="confirm-actions">
+        <button class="btn btn--ghost btn--sm" type="button" id="confirmCancel">Cancel</button>
+        <button class="btn btn--danger btn--sm" type="button" id="confirmOk">Delete</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- SETTINGS MODAL -->
+  <div class="modal" id="settingsModal" hidden aria-hidden="true">
+    <div class="modal__scrim" data-close="settingsModal"></div>
+    <div class="dialog dialog--settings" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
+      <div class="dialog__head">
+        <div>
+          <p class="panel-label">Account</p>
+          <h2 id="settingsTitle">Settings.</h2>
+        </div>
+        <button class="iconbtn dialog__close" type="button" data-close="settingsModal" aria-label="Close">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+        </button>
+      </div>
+
+      <div class="settings-profile" id="settingsProfile"></div>
+
+      <form class="settings-form" id="settingsForm" novalidate>
+        <div class="settings-avatar-row">
+          <label class="settings-avatar" for="settingsAvatarInput" aria-label="Change profile photo">
+            <span id="settingsAvatarPreview"></span>
+            <span class="settings-avatar__edit">
+              <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l1.5-2h7L17 8h3v11H4V8z"/><circle cx="12" cy="13" r="3.2"/></svg>
+            </span>
+          </label>
+          <input class="sr-only" type="file" id="settingsAvatarInput" accept="image/png,image/jpeg,image/webp">
+          <div class="settings-avatar__copy">
+            <b>Profile photo</b>
+            <p>Square crop · saved in this browser</p>
+            <button class="block-link" type="button" id="settingsAvatarRemove" hidden>Remove photo</button>
+          </div>
+        </div>
+
+        <div class="settings-form__row">
+          <div class="field" data-field="settingsName">
+            <label class="field__label" for="settingsName">Name</label>
+            <input class="input" id="settingsName" type="text" maxlength="40" autocomplete="name">
+            <div class="field__error" aria-live="polite"></div>
+          </div>
+          <div class="field" data-field="settingsUsername">
+            <label class="field__label" for="settingsUsername">Username</label>
+            <input class="input" id="settingsUsername" type="text" maxlength="20" autocomplete="username" spellcheck="false">
+            <div class="field__error" aria-live="polite"></div>
+          </div>
+        </div>
+
+        <div class="field" data-field="settingsEmail">
+          <label class="field__label" for="settingsEmail">Email</label>
+          <input class="input" id="settingsEmail" type="email" autocomplete="email">
+          <div class="field__error" aria-live="polite"></div>
+        </div>
+
+        <div class="form-error" id="settingsError" hidden>
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l9.5 17h-19L12 3z"/><path d="M12 9v5M12 17.5h.01"/></svg>
+          <span id="settingsErrorText"></span>
+        </div>
+
+        <div class="dialog__actions" style="margin-top:2px;padding-top:0;border-top:0">
+          <button class="btn btn--primary btn--sm" type="submit" id="settingsSave">Save changes</button>
+        </div>
+      </form>
+
+      <div class="settings-actions">
+        <div class="settings-actions__left">
+          <button class="btn btn--line btn--sm" type="button" id="settingsSignout">Sign out</button>
+          <button class="btn btn--danger btn--sm" type="button" id="settingsDelete">Delete account</button>
+        </div>
+        <span class="settings-note" id="settingsMember" style="margin-top:0"></span>
+      </div>
+      <p class="settings-note">Local-first demo. Your account and all activity exist only in this browser's localStorage. Clearing site data removes everything permanently.</p>
+    </div>
+  </div>
+
+  <!-- RANK UP -->
+  <div class="rankup" id="rankup" hidden aria-hidden="true">
+    <div class="rankup__scrim" data-rankup-close></div>
+    <div class="rankup__inner" role="dialog" aria-modal="true" aria-labelledby="rankupTitle">
+      <div class="rankup__rays" aria-hidden="true"></div>
+      <p class="eyebrow" style="justify-content:center"><i class="sq"></i> rank up</p>
+      <div class="rankup__emblem" id="rankupEmblem"></div>
+      <h2 class="rankup__title" id="rankupTitle">Platinum.</h2>
+      <div class="rankup__from" id="rankupFrom"></div>
+      <p class="rankup__sub">The ladder noticed. Keep the chain alive and there's another tier waiting.</p>
+      <button class="btn btn--primary" type="button" id="rankupClose">Keep going
+        <svg class="arrow" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <script src="assets/js/store.js" defer></script>
+  <script src="assets/js/ui.js" defer></script>
+  <script src="assets/js/charts.js" defer></script>
+  <script src="assets/js/app.js" defer></script>
+</body>
+</html>

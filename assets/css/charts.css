@@ -1,0 +1,237 @@
+/* ==========================================================================
+   keep. — chart styles (week bars, month calendar, year heatmap)
+   ========================================================================== */
+
+/* ---------- week ---------- */
+.weekchart {
+  width: 100%;
+}
+.weekchart__grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: clamp(6px, 1.5vw, 18px);
+  align-items: end;
+}
+.weekcol {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 7px;
+  min-width: 0;
+  outline-offset: 4px;
+}
+.weekcol__value {
+  height: 15px;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--fg-dim);
+  letter-spacing: 0.02em;
+}
+.weekcol__track {
+  position: relative;
+  width: 100%;
+  height: 190px;
+  display: flex;
+  align-items: flex-end;
+  border-bottom: 1px solid var(--line);
+  background: linear-gradient(to top, rgba(255, 255, 255, 0.035), transparent 72%);
+  border-radius: 4px 4px 0 0;
+}
+.weekcol__track i {
+  display: block;
+  width: 100%;
+  height: var(--h, 0%);
+  border-radius: 3px 3px 0 0;
+  background: linear-gradient(180deg, #f4f2ed, rgba(217, 217, 217, 0.22));
+  transition: height 0.7s var(--ease);
+}
+.weekcol:hover .weekcol__track i {
+  background: linear-gradient(180deg, #ffffff, rgba(255, 255, 255, 0.4));
+}
+.weekcol.is-today .weekcol__value {
+  color: var(--lav);
+}
+.weekcol.is-today .weekcol__track i {
+  background: linear-gradient(180deg, var(--lav), rgba(192, 131, 255, 0.18));
+  box-shadow: 0 0 26px rgba(192, 131, 255, 0.35);
+}
+.weekcol.is-future {
+  opacity: 0.35;
+}
+.weekcol__day {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  letter-spacing: 0.1em;
+  color: var(--fg-dim);
+  text-transform: uppercase;
+  line-height: 1;
+}
+.weekcol__date {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  color: var(--fg-faint);
+  line-height: 1;
+}
+.weekcol.is-today .weekcol__day,
+.weekcol.is-today .weekcol__date {
+  color: var(--white);
+}
+.weekchart--compact .weekcol__track {
+  height: 120px;
+}
+.weekchart--compact .weekcol__value {
+  font-size: 9px;
+}
+
+/* ---------- month ---------- */
+.monthchart {
+  width: 100%;
+}
+.monthchart__head {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 5px;
+  margin-bottom: 8px;
+}
+.monthchart__head span {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  letter-spacing: 0.1em;
+  color: var(--fg-faint);
+  text-transform: uppercase;
+  text-align: center;
+}
+.monthchart__grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 5px;
+}
+.calday {
+  position: relative;
+  aspect-ratio: 1.32 / 1;
+  min-height: 46px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 4px;
+  padding: 7px 8px;
+  border: 1px solid transparent;
+  border-radius: 7px;
+  background: rgba(255, 255, 255, 0.035);
+  transition: transform 0.2s var(--ease), border-color 0.2s, filter 0.2s;
+}
+.calday.is-out {
+  background: transparent;
+  border-color: transparent;
+  pointer-events: none;
+}
+.calday:not(.is-out):hover {
+  border-color: rgba(255, 255, 255, 0.32);
+  transform: translateY(-1px);
+  z-index: 2;
+  filter: brightness(1.08);
+}
+.calday__num {
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  line-height: 1;
+  color: var(--fg-dim);
+}
+.calday__xp {
+  align-self: flex-end;
+  font-family: var(--font-mono);
+  font-size: 9px;
+  line-height: 1;
+  color: rgba(255, 255, 255, 0.88);
+}
+.calday.lvl-3 .calday__num,
+.calday.lvl-4 .calday__num,
+.calday.lvl-3 .calday__xp,
+.calday.lvl-4 .calday__xp {
+  color: #16111d;
+}
+.calday.is-future {
+  opacity: 0.35;
+}
+.calday.is-today {
+  box-shadow: inset 0 0 0 1.5px var(--white);
+}
+.monthchart--compact .calday {
+  aspect-ratio: 1.5 / 1;
+  min-height: 32px;
+  border-radius: 5px;
+  padding: 5px 6px;
+}
+.monthchart--compact .calday__xp {
+  font-size: 8px;
+}
+.monthchart--compact .monthchart__head {
+  margin-bottom: 6px;
+}
+
+/* ---------- year ---------- */
+.yearchart {
+  width: 100%;
+}
+.yearchart__scroll {
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 2px 2px 6px;
+}
+.yearchart__inner {
+  position: relative;
+  min-width: 100%;
+}
+.yearchart__months {
+  position: relative;
+  margin-bottom: 5px;
+  font-family: var(--font-mono);
+  font-size: 8px;
+  letter-spacing: 0.08em;
+  color: var(--fg-faint);
+  text-transform: uppercase;
+}
+.yearchart__months span {
+  position: absolute;
+  top: 0;
+  white-space: nowrap;
+}
+.yearchart__grid {
+  display: grid;
+  justify-content: start;
+}
+.yearchart__cell {
+  width: 11px;
+  height: 11px;
+  border-radius: 2px;
+}
+.yearchart__cell.is-out {
+  background: transparent;
+}
+.yearchart__cell.is-today {
+  box-shadow: inset 0 0 0 1.5px var(--white);
+}
+.yearchart--compact .yearchart__cell {
+  width: 9px;
+  height: 9px;
+}
+.yearchart--compact .yearchart__months {
+  font-size: 7px;
+}
+
+@media (max-width: 620px) {
+  .weekcol__track {
+    height: 130px;
+  }
+  .weekcol__value {
+    font-size: 9px;
+  }
+  .calday {
+    padding: 5px;
+    min-height: 36px;
+    border-radius: 5px;
+  }
+  .calday__xp {
+    display: none;
+  }
+}

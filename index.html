@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>keep. — Keep the streak alive.</title>
+  <meta name="description" content="A quiet daily ritual for the things you refuse to drop. Track streaks, clear your list, and climb from Bronze to Grandmaster.">
+  <meta name="theme-color" content="#1a1b1a">
+  <link rel="icon" type="image/png" href="assets/img/favicon.png">
+  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+  <link rel="preload" href="assets/fonts/PolySans-NeutralWide.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/PolySans-Neutral.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/charts.css">
+  <link rel="stylesheet" href="assets/css/landing.css">
+</head>
+<body class="landing-body">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="landing-bg" aria-hidden="true">
+    <span class="rail rail--l"></span>
+    <span class="rail rail--r"></span>
+  </div>
+  <div class="grain" aria-hidden="true"></div>
+
+  <div class="landing-page">
+    <header class="site-head" id="siteHead">
+      <div class="site-head__inner">
+        <a class="brand" href="index.html" aria-label="keep — home">
+          <img class="brand__logo" src="assets/img/keep-logo.png" alt="" width="1017" height="513">
+        </a>
+
+        <nav class="site-nav" id="siteNav" aria-label="Primary">
+          <a href="#system">System</a>
+          <a href="#views">Views</a>
+          <a href="#ranks">Ranks</a>
+          <a href="#faq">FAQ</a>
+        </nav>
+
+        <div class="site-head__actions">
+          <a class="btn btn--ghost btn--sm" data-auth-link href="signin.html">Sign in</a>
+          <a class="btn btn--primary btn--sm" data-auth-cta href="signup.html">Start free</a>
+          <button class="nav-toggle" id="navToggle" type="button" aria-expanded="false" aria-controls="siteNav" aria-label="Open menu">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main id="main">
+      <!-- HERO -->
+      <section class="hero" aria-label="Keep — introduction">
+        <div class="hero__stage" aria-hidden="true">
+          <div class="hero__halo"></div>
+          <div class="hero__orbit"></div>
+          <div class="hero__orbit hero__orbit--2"></div>
+
+          <div class="hero-frame">
+            <span class="hero-frame__corner hero-frame__corner--tl"></span>
+            <span class="hero-frame__corner hero-frame__corner--tr"></span>
+            <span class="hero-frame__corner hero-frame__corner--bl"></span>
+            <span class="hero-frame__corner hero-frame__corner--br"></span>
+            <span class="hero-frame__tag"><i class="sq"></i> a daily ritual</span>
+            <span class="hero-frame__index">KEEP / 001</span>
+            <div class="hero-frame__glow"></div>
+            <div class="hero-orb"></div>
+
+            <div class="hero-card hero-card--streak">
+              <div class="hero-card__head">
+                <span class="hero-card__emoji">🏃</span>
+                <div>
+                  <div class="hero-card__name">Morning run</div>
+                  <div class="hero-card__meta">Daily · 16 day streak</div>
+                </div>
+                <span class="hero-card__live"><i></i> live</span>
+              </div>
+              <div class="hero-card__streak"><b>16</b><span>days kept</span></div>
+              <div class="hero-dots">
+                <i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="today"></i>
+              </div>
+              <div class="hero-card__foot">
+                <span class="hero-card__xp"><b>+64 XP</b> ready</span>
+                <span class="hero-check">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12.5l5 5L20 6.5"/></svg>
+                  Checked in
+                </span>
+              </div>
+            </div>
+
+            <div class="hero-card hero-card--rank">
+              <span data-emblem="platinum" data-size="52"></span>
+              <div>
+                <small>Your standing</small>
+                <strong>Platinum</strong>
+                <span>Level 8 · 2,180 XP</span>
+              </div>
+            </div>
+
+            <div class="hero-card hero-card--xp">
+              <i class="sq"></i>
+              <b>+64 XP</b>
+              <span>streak bonus</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero__content">
+          <div>
+            <p class="eyebrow hero__eyebrow"><i class="sq"></i> habits, kept daily <span class="idx">/ 2026</span></p>
+            <h1 class="display">Keep the<br>streak alive.</h1>
+            <p class="hero__sub">A quiet, daily ritual for the things you refuse to drop. Track your streaks, clear your list, and climb from Bronze to Grandmaster — one honest check-in at a time.</p>
+          </div>
+          <div class="hero__cta">
+            <span class="hero__status"><i class="sq sq--gold"></i> free forever · local-first</span>
+            <div class="hero__buttons">
+              <a class="btn btn--primary btn--lg" data-auth-cta href="signup.html">
+                Start your streak
+                <svg class="arrow" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg>
+              </a>
+              <a class="btn btn--ghost btn--lg" href="signin.html?demo=1">Try the demo</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-stats">
+          <div class="hero-stats__inner">
+            <div class="hero-stat"><b>07</b><span>Ranks to climb</span></div>
+            <div class="hero-stat"><b>03</b><span>Activity views</span></div>
+            <div class="hero-stat"><b>∞</b><span>Streaks, stacked</span></div>
+            <div class="hero-stat"><b>100%</b><span>Free. No cards.</span></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TICKER -->
+      <div class="ticker" aria-hidden="true">
+        <div class="ticker__track">
+          <div class="ticker__group">
+            <span class="ticker__item">Bronze <i>✦</i></span>
+            <span class="ticker__item">Silver <i>✦</i></span>
+            <span class="ticker__item">Gold <i>✦</i></span>
+            <span class="ticker__item">Platinum <i>✦</i></span>
+            <span class="ticker__item">Diamond <i>✦</i></span>
+            <span class="ticker__item">Master <i>✦</i></span>
+            <span class="ticker__item">Grandmaster <i>✦</i></span>
+            <span class="ticker__item">Show up <i>✦</i></span>
+            <span class="ticker__item">Stack days <i>✦</i></span>
+            <span class="ticker__item">Level up <i>✦</i></span>
+          </div>
+          <div class="ticker__group">
+            <span class="ticker__item">Bronze <i>✦</i></span>
+            <span class="ticker__item">Silver <i>✦</i></span>
+            <span class="ticker__item">Gold <i>✦</i></span>
+            <span class="ticker__item">Platinum <i>✦</i></span>
+            <span class="ticker__item">Diamond <i>✦</i></span>
+            <span class="ticker__item">Master <i>✦</i></span>
+            <span class="ticker__item">Grandmaster <i>✦</i></span>
+            <span class="ticker__item">Show up <i>✦</i></span>
+            <span class="ticker__item">Stack days <i>✦</i></span>
+            <span class="ticker__item">Level up <i>✦</i></span>
+          </div>
+        </div>
+      </div>
+
+      <!-- SYSTEM -->
+      <section class="section" id="system">
+        <div class="container">
+          <div class="section-head reveal">
+            <p class="eyebrow"><i class="sq"></i> 01 — the system</p>
+            <h2 class="h2">Momentum,<br>made visible.</h2>
+            <p class="lede">One tap a day. A visible chain of proof. Keep is built around the only productivity metric that compounds: showing up.</p>
+          </div>
+
+          <div class="bento">
+            <article class="bento__card bento__left reveal">
+              <div class="bento__kicker">
+                <span class="chip chip--lav">Streaks</span>
+                <span>01 / 03</span>
+              </div>
+              <div class="bento__visual">
+                <div class="mini-streak">
+                  <div class="mini-streak__top">
+                    <span class="mini-emoji">🧠</span>
+                    <div>
+                      <b>Deep work block</b>
+                      <small>Weekdays · 90 minutes</small>
+                    </div>
+                  </div>
+                  <div class="mini-streak__big"><b>10</b><span>sessions kept</span></div>
+                  <div class="mini-dots">
+                    <span class="on"></span><span class="on"></span><span class="on"></span><span class="on"></span><span class="on"></span><span></span><span></span>
+                  </div>
+                  <div class="mini-streak__foot"><span>Best · 18 sessions</span><b>+35 XP</b></div>
+                </div>
+                <div class="mini-heat">
+                  <small><span>Last 28 days</span><span>94%</span></small>
+                  <div class="mini-heat__grid">
+                    <i class="l1"></i><i class="l3"></i><i class="l2"></i><i class="l3"></i><i class="l1"></i><i class="l2"></i><i class="l3"></i>
+                    <i class="l2"></i><i class="l3"></i><i class="l1"></i><i class="l3"></i><i class="l2"></i><i></i><i class="l3"></i>
+                    <i class="l3"></i><i class="l1"></i><i class="l2"></i><i class="l3"></i><i class="l3"></i><i class="l1"></i><i class="l2"></i>
+                    <i class="l1"></i><i class="l2"></i><i class="l3"></i><i class="l2"></i><i class="l1"></i><i class="l3"></i><i class="l3"></i>
+                  </div>
+                </div>
+              </div>
+              <div class="bento__copy">
+                <h3>A chain you won't want to break.</h3>
+                <p>Create a ritual, pick the days, and check in. Every kept day feeds your streak, your XP and your rank. Rest days never break a run.</p>
+              </div>
+            </article>
+
+            <div class="bento__right">
+              <article class="bento__card bento__card--sm bento__card--mint reveal reveal--d1">
+                <div class="bento__kicker">
+                  <span class="chip chip--mint">Tasks</span>
+                  <span>02 / 03</span>
+                </div>
+                <div class="bento__visual">
+                  <div class="mini-tasks">
+                    <div class="mini-task done">
+                      <span class="mini-task__check"><svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5l5 5L20 6.5"/></svg></span>
+                      <span>Plan tomorrow's top three</span>
+                      <span class="mini-task__tag">+5 XP</span>
+                    </div>
+                    <div class="mini-task">
+                      <span class="mini-task__check"></span>
+                      <span>Ship the case study</span>
+                      <span class="mini-task__tag">Today</span>
+                    </div>
+                    <div class="mini-task">
+                      <span class="mini-task__check"></span>
+                      <span>Call Mom</span>
+                      <span class="mini-task__tag">Someday</span>
+                    </div>
+                  </div>
+                </div>
+                <div class="bento__copy">
+                  <h3>The small stuff, cleared.</h3>
+                  <p>Capture what's next, tick it off, earn a little XP. Tasks and streaks live in the same tidy place.</p>
+                </div>
+              </article>
+
+              <article class="bento__card bento__card--sm bento__card--gold reveal reveal--d2">
+                <div class="bento__kicker">
+                  <span class="chip chip--gold">Ranks</span>
+                  <span>03 / 03</span>
+                </div>
+                <div class="bento__visual">
+                  <div class="mini-rank">
+                    <span data-emblem="grandmaster" data-size="70"></span>
+                    <div class="mini-rank__info">
+                      <div class="mini-rank__tier">Grandmaster</div>
+                      <div class="xpbar"><span class="xpbar__fill" style="--pct:74%;--bar-from:#8a50cc;--bar-to:#c083ff"></span></div>
+                      <div class="mini-rank__xp"><span>Master → GM</span><span>8,000 XP</span></div>
+                    </div>
+                  </div>
+                </div>
+                <div class="bento__copy">
+                  <h3>Evidence, turned into status.</h3>
+                  <p>Seven tiers, from Bronze to Grandmaster. Your XP decides where you stand — nothing else.</p>
+                </div>
+              </article>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- VIEWS -->
+      <section class="section views-section" id="views">
+        <div class="container">
+          <div class="views-grid">
+            <div class="views-copy reveal">
+              <p class="eyebrow"><i class="sq"></i> 02 — every angle</p>
+              <h2 class="h2">Zoom in.<br>Zoom out.</h2>
+              <p class="lede">Your effort has a shape. See the daily rhythm, the monthly map, or the whole year in a single glance.</p>
+              <div class="views-list">
+                <div class="views-item">
+                  <span>01</span>
+                  <div><b>The seven-day pulse.</b><p>Bars of XP for the week. Spot the gaps before they become a broken streak.</p></div>
+                </div>
+                <div class="views-item">
+                  <span>02</span>
+                  <div><b>A calendar of proof.</b><p>Every day of the month, shaded by effort. Consistency at a glance.</p></div>
+                </div>
+                <div class="views-item">
+                  <span>03</span>
+                  <div><b>The long arc.</b><p>A 365-day heatmap. The story of a year, told one square at a time.</p></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="views-panel reveal reveal--d1">
+              <div class="views-panel__head">
+                <span class="views-panel__title"><i></i> activity / consistency</span>
+                <div class="segmented" id="landingTabs" role="group" aria-label="Chart range">
+                  <button type="button" data-chart-tab="week" class="is-active" aria-pressed="true">Week</button>
+                  <button type="button" data-chart-tab="month" aria-pressed="false">Month</button>
+                  <button type="button" data-chart-tab="year" aria-pressed="false">Year</button>
+                </div>
+              </div>
+              <div class="views-panel__chart" id="landingChart"></div>
+              <div class="views-panel__foot">
+                <div class="views-panel__label" id="landingChartMeta"></div>
+                <div class="views-panel__range" id="landingChartRange"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- RANKS -->
+      <section class="section ranks-section" id="ranks">
+        <div class="container">
+          <div class="section-head reveal">
+            <p class="eyebrow"><i class="sq"></i> 03 — the ladder</p>
+            <h2 class="h2">Seven tiers.<br>One habit.</h2>
+            <p class="lede">XP is earned by showing up — not bought. Keep checking in and the ladder takes care of itself.</p>
+          </div>
+
+          <div class="rank-grid" id="landingRankGrid">
+            <article class="rank-card reveal" style="--tier:#c98b5e">
+              <span class="rank-card__idx">01</span>
+              <span data-emblem="bronze" data-size="62"></span>
+              <div class="rank-card__name">Bronze</div>
+              <div class="rank-card__xp">0+ XP</div>
+              <div class="rank-card__tag"><i></i> Start here</div>
+            </article>
+            <article class="rank-card reveal reveal--d1" style="--tier:#cdd3db">
+              <span class="rank-card__idx">02</span>
+              <span data-emblem="silver" data-size="62"></span>
+              <div class="rank-card__name">Silver</div>
+              <div class="rank-card__xp">300+ XP</div>
+              <div class="rank-card__tag"><i></i> The habit forms</div>
+            </article>
+            <article class="rank-card reveal reveal--d1" style="--tier:#e7c67d">
+              <span class="rank-card__idx">03</span>
+              <span data-emblem="gold" data-size="62"></span>
+              <div class="rank-card__name">Gold</div>
+              <div class="rank-card__xp">900+ XP</div>
+              <div class="rank-card__tag"><i></i> Showing up</div>
+            </article>
+            <article class="rank-card reveal reveal--d2" style="--tier:#9ff2dd">
+              <span class="rank-card__idx">04</span>
+              <span data-emblem="platinum" data-size="62"></span>
+              <div class="rank-card__name">Platinum</div>
+              <div class="rank-card__xp">1,800+ XP</div>
+              <div class="rank-card__tag"><i></i> Momentum</div>
+            </article>
+            <article class="rank-card reveal reveal--d2" style="--tier:#a9cdff">
+              <span class="rank-card__idx">05</span>
+              <span data-emblem="diamond" data-size="62"></span>
+              <div class="rank-card__name">Diamond</div>
+              <div class="rank-card__xp">3,200+ XP</div>
+              <div class="rank-card__tag"><i></i> Rare air</div>
+            </article>
+            <article class="rank-card reveal reveal--d3" style="--tier:#c083ff">
+              <span class="rank-card__idx">06</span>
+              <span data-emblem="master" data-size="62"></span>
+              <div class="rank-card__name">Master</div>
+              <div class="rank-card__xp">5,200+ XP</div>
+              <div class="rank-card__tag"><i></i> Weeks of proof</div>
+            </article>
+            <article class="rank-card rank-card--gm reveal reveal--d3" style="--tier:#c083ff">
+              <span class="rank-card__idx">07</span>
+              <span data-emblem="grandmaster" data-size="62"></span>
+              <div class="rank-card__name">Grandmaster</div>
+              <div class="rank-card__xp">8,000+ XP</div>
+              <div class="rank-card__tag"><i></i> Top tier</div>
+            </article>
+          </div>
+
+          <div class="xp-rules">
+            <div class="xp-rule reveal">
+              <span class="xp-rule__icon">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L4.5 13H11l-1 9L19.5 10H13l0-8z"/></svg>
+              </span>
+              <div><b>15–75 XP</b><span>Per check-in · longer streaks earn more</span></div>
+            </div>
+            <div class="xp-rule reveal reveal--d1">
+              <span class="xp-rule__icon">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M5 12v9h14v-9M12 8v13M12 8s-4.5.2-5.5-2C5.7 4.2 8.4 3.2 10 4.8c1.2 1.2 2 3.2 2 3.2zM12 8s4.5.2 5.5-2c.8-1.8-1.9-2.8-3.5-1.2C12.8 6 12 8 12 8z"/></svg>
+              </span>
+              <div><b>+30 XP</b><span>Every 7-day milestone · +120 at day 30</span></div>
+            </div>
+            <div class="xp-rule reveal reveal--d2">
+              <span class="xp-rule__icon">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12.5l5 5L20 6.5"/></svg>
+              </span>
+              <div><b>+5 XP</b><span>Per completed task · small wins count</span></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- FAQ -->
+      <section class="section faq-section" id="faq">
+        <div class="container">
+          <div class="faq-grid">
+            <div class="faq-copy reveal">
+              <p class="eyebrow"><i class="sq"></i> 04 — faq</p>
+              <h2 class="h2">Questions,<br>answered.</h2>
+              <p class="lede">Can't find it? The whole thing is open in the demo. Poke at it, break a streak, start again.</p>
+              <a class="b-linkline" href="signin.html?demo=1">Open the live demo <span aria-hidden="true">↗</span></a>
+            </div>
+
+            <div class="accordion reveal reveal--d1" id="accordion">
+              <div class="acc__item is-open">
+                <button class="acc__q" type="button" aria-expanded="true">What counts as a streak?<span class="acc__pm" aria-hidden="true"></span></button>
+                <div class="acc__panel"><div><p>A streak counts scheduled check-ins in a row. Daily streaks run every day, weekday streaks skip the weekend, and custom streaks follow the days you pick. Rest days never break a run — only a missed scheduled day does.</p></div></div>
+              </div>
+              <div class="acc__item">
+                <button class="acc__q" type="button" aria-expanded="false">How do XP, levels and ranks work?<span class="acc__pm" aria-hidden="true"></span></button>
+                <div class="acc__panel"><div><p>Every check-in earns between 15 and 75 XP, mostly depending on the length of the streak. There are bonuses at every 7 days and at day 30. Levels are a smooth curve on total XP; ranks are bigger milestones: Silver at 300, Gold at 900, Platinum at 1,800, Diamond at 3,200, Master at 5,200 and Grandmaster at 8,000.</p></div></div>
+              </div>
+              <div class="acc__item">
+                <button class="acc__q" type="button" aria-expanded="false">Do tasks give XP too?<span class="acc__pm" aria-hidden="true"></span></button>
+                <div class="acc__panel"><div><p>Yes — +5 XP when you complete a task. If you reopen the task, the XP is removed with it. No farming the same checkbox. Streaks still do the heavy lifting.</p></div></div>
+              </div>
+              <div class="acc__item">
+                <button class="acc__q" type="button" aria-expanded="false">Where is my data stored?<span class="acc__pm" aria-hidden="true"></span></button>
+                <div class="acc__panel"><div><p>In this browser, on this device. Accounts, profile photos, streaks, tasks and XP live in localStorage. There is no backend, so clearing your site data removes everything. The demo account can be rebuilt at any time from the sign-in screen.</p></div></div>
+              </div>
+              <div class="acc__item">
+                <button class="acc__q" type="button" aria-expanded="false">Is it really free?<span class="acc__pm" aria-hidden="true"></span></button>
+                <div class="acc__panel"><div><p>Yes. No card, no trial, no paywall. It's a self-contained demo project, not a subscription. Use it for as long as the browser keeps the data.</p></div></div>
+              </div>
+              <div class="acc__item">
+                <button class="acc__q" type="button" aria-expanded="false">Does it work on my phone?<span class="acc__pm" aria-hidden="true"></span></button>
+                <div class="acc__panel"><div><p>Yes. The layout adapts down to small screens, with a bottom tab bar in the app. Add the page to your home screen for a fast daily check-in.</p></div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- CTA -->
+      <section class="cta-section">
+        <div class="cta-section__orb" aria-hidden="true"></div>
+        <div class="container">
+          <div class="cta-section__frame reveal">
+            <span class="corner corner--tl"></span><span class="corner corner--tr"></span><span class="corner corner--bl"></span><span class="corner corner--br"></span>
+            <p class="eyebrow"><i class="sq sq--gold"></i> ready when you are</p>
+            <h2>Your first check-in<br>is waiting.</h2>
+            <p class="lede lede--lg">Pick one thing. Show up today. Let the ladder take care of itself.</p>
+            <div class="cta-section__buttons">
+              <a class="btn btn--primary btn--lg" data-auth-cta href="signup.html">Create free account
+                <svg class="arrow" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg>
+              </a>
+              <a class="btn btn--ghost btn--lg" href="signin.html?demo=1">Try the demo</a>
+            </div>
+            <p class="cta-section__fine">No card · no server · your data stays in this browser</p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container">
+        <div class="footer-grid">
+          <div class="footer-brand">
+            <a class="brand" href="index.html" aria-label="keep — home">
+              <img class="brand__logo" src="assets/img/keep-logo.png" alt="" width="1017" height="513">
+            </a>
+            <p>A local-first streak tracker with a competitive edge. Built for the daily ritual.</p>
+          </div>
+          <div class="footer-col">
+            <h4>Product</h4>
+            <a href="#system">System</a>
+            <a href="#views">Views</a>
+            <a href="#ranks">Ranks</a>
+            <a href="#faq">FAQ</a>
+          </div>
+          <div class="footer-col">
+            <h4>Account</h4>
+            <a href="signup.html">Create account</a>
+            <a href="signin.html">Sign in</a>
+            <a href="signin.html?demo=1">Live demo</a>
+            <a href="app.html">Dashboard</a>
+          </div>
+          <div class="footer-col">
+            <h4>Fine print</h4>
+            <a href="#faq">Data &amp; privacy</a>
+            <a href="README.md">Read me</a>
+            <a href="https://hypernova.xyz/" target="_blank" rel="noopener">Design inspiration ↗</a>
+          </div>
+        </div>
+        <div class="footer-mega" aria-hidden="true">keep.</div>
+        <div class="footer-bottom">
+          <span>© <span id="year">2026</span> KEEP. ALL RITUALS RESERVED.</span>
+          <div class="foot-links">
+            <span>LOCAL-FIRST · NO TRACKERS</span>
+            <span>UI DIRECTION: HYPERNOVA</span>
+          </div>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <script src="assets/js/store.js" defer></script>
+  <script src="assets/js/ui.js" defer></script>
+  <script src="assets/js/charts.js" defer></script>
+  <script src="assets/js/landing.js" defer></script>
+</body>
+</html>
