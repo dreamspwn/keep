@@ -10,6 +10,9 @@
   const need = () => { if (!sb) throw new Error("Can't reach the server. Check your connection and reload."); };
   const dirtyKey = (id) => "keep.dirty." + id;
   const pendingKey = (email) => "keep.pendingAvatar." + email;
+  // The server version lives in its own key: app.js keeps older user objects in memory.
+  const revKey = (id) => "keep.rev." + id;
+  const setRev = (id, rev) => localStorage.setItem(revKey(id), rev);
   let queue = Promise.resolve();
   let applying = false;
 
@@ -33,19 +36,17 @@
     const now = new Date().toISOString();
     const { data, error } = await sb.from("profiles")
       .update({ data: clean(user), updated_at: now })
-      .eq("id", id).eq("updated_at", user.rev).select("updated_at");
+      .eq("id", id).eq("updated_at", localStorage.getItem(revKey(id))).select("updated_at");
     if (error) throw error;
     if (!data.length) {
       const row = await fetchRow(id);
       localStorage.removeItem(dirtyKey(id));
-      if (row) cache(Object.assign(row.data, { rev: row.updated_at }));
+      if (row) { cache(row.data); setRev(id, row.updated_at); }
       alert("This account was changed on another device. Loading that version; please redo your last change.");
       location.reload();
       return;
     }
-    const latest = K.readUsers().find((u) => u.id === id);
-    latest.rev = data[0].updated_at;
-    cache(latest);
+    setRev(id, data[0].updated_at);
     if (localStorage.getItem(dirtyKey(id)) === stamp) localStorage.removeItem(dirtyKey(id));
   }
   const sync = (id) => (queue = queue.then(() => push(id)).catch((e) => console.warn("keep sync:", e.message)));
@@ -81,8 +82,9 @@
       row = res.data;
       localStorage.removeItem(pendingKey(email));
     }
-    const user = Object.assign(row.data, { rev: row.updated_at });
+    const user = row.data;
     cache(user);
+    setRev(user.id, row.updated_at);
     K.setSession(user.id);
     return user;
   }
@@ -152,8 +154,9 @@
     await sync(user.id);
     if (localStorage.getItem(dirtyKey(user.id))) return;
     const row = await fetchRow(user.id);
-    if (row && row.updated_at !== K.getSessionUser().rev) {
-      cache(Object.assign(row.data, { rev: row.updated_at }));
+    if (row && row.updated_at !== localStorage.getItem(revKey(user.id))) {
+      cache(row.data);
+      setRev(user.id, row.updated_at);
       location.reload();
     }
   }
