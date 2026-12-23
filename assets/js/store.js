@@ -138,6 +138,7 @@
   function writeUsers(users) {
     try {
       localStorage.setItem(USERS_KEY, JSON.stringify(users));
+      if (window.Keep && window.Keep.onWrite) window.Keep.onWrite();
     } catch (e) {
       throw new Error("This browser's storage is full. Try a smaller profile photo.");
     }

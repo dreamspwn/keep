@@ -84,8 +84,8 @@
 
         <form class="auth-form" id="signinForm" novalidate>
           <div class="field" data-field="identifier">
-            <label class="field__label" for="identifier">Email or username</label>
-            <input class="input" id="identifier" name="identifier" type="text" autocomplete="username" placeholder="you@gmail.com or ava" spellcheck="false" required>
+            <label class="field__label" for="identifier">Email</label>
+            <input class="input" id="identifier" name="identifier" type="text" autocomplete="username" placeholder="you@gmail.com" spellcheck="false" required>
             <div class="field__error" aria-live="polite"></div>
           </div>
 
@@ -123,19 +123,21 @@
 
         <p class="auth-note">
           <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2.5"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
-          Local-first demo. Accounts live in this browser only. The demo account is rebuilt on demand.
+          Your account syncs across devices. The demo stays in this browser. The demo account is rebuilt on demand.
         </p>
         <p class="auth-demo">No account yet? <a href="signup.html">Start keeping →</a></p>
       </div>
 
       <footer class="auth-main__foot">
         <span>© <span id="year">2026</span> keep.</span>
-        <span>No servers · no trackers</span>
+        <span>No trackers</span>
       </footer>
     </main>
   </div>
 
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.6/dist/umd/supabase.js" defer></script>
   <script src="assets/js/store.js" defer></script>
+  <script src="assets/js/cloud.js" defer></script>
   <script src="assets/js/ui.js" defer></script>
   <script src="assets/js/auth.js" defer></script>
 </body>

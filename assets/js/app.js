@@ -1498,8 +1498,7 @@
       confirmLabel: "Delete everything",
     });
     if (!ok) return;
-    Keep.deleteAccount(state.user);
-    window.location.replace("index.html");
+    Promise.resolve(Keep.deleteAccount(state.user)).then(() => window.location.replace("index.html"));
   }
 
   function handleAvatarUpload(event) {
@@ -1671,8 +1670,7 @@
     $("#userCard").addEventListener("click", openSettings);
     $("#topAvatar").addEventListener("click", openSettings);
     $("#settingsSignout").addEventListener("click", () => {
-      Keep.signOut();
-      window.location.replace("index.html");
+      Promise.resolve(Keep.signOut()).then(() => window.location.replace("index.html"));
     });
     $("#settingsDelete").addEventListener("click", handleDeleteAccount);
     $("#settingsAvatarInput").addEventListener("change", handleAvatarUpload);
