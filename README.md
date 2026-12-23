@@ -63,4 +63,3 @@ keep/
     img/   keep wordmark, favicon, app icon
 ```
 
-Design language inspired by the sparse, orbital interface of <https://hypernova.xyz/>. All product content, mechanics, and copy are original to `keep`.
